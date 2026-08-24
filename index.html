@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Точка Выхода — выход есть всегда</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F0E6;
+    --card:#FFFFFF;
+    --navy:#182849;
+    --navy2:#1f3660;
+    --gold:#B08A4E;
+    --gold-dark:#8f7040;
+    --text:#2a2a2a;
+    --muted:#6f6a60;
+    --line:#e6e0d2;
+    --sky1:#bcd6ea;
+    --sky2:#e9dcc0;
+    --green1:#3f7d4a;
+    --green2:#6faa5b;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;overflow-x:hidden;width:100%;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;width:100%;}
+  h1,h2,h3{font-family:'Playfair Display',serif;margin:0;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  .hidden{display:none !important;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* HEADER */
+  header.site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(24,40,73,.92);backdrop-filter:blur(6px);
+    color:#fff;padding:14px 0;
+  }
+  header.site-header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;font-size:15px;text-transform:uppercase;}
+  .logo span{display:block;font-size:12px;font-weight:600;opacity:.85;}
+  .logo .icon{font-size:22px;transform:rotate(-20deg);}
+  nav.main-nav{display:flex;gap:26px;flex-wrap:wrap;}
+  nav.main-nav a{font-size:14px;font-weight:600;opacity:.9;transition:opacity .2s;}
+  nav.main-nav a:hover{opacity:1;text-decoration:underline;}
+  .donate-btn{background:var(--gold);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;white-space:nowrap;}
+  .donate-btn:hover{background:var(--gold-dark);}
+  .tg-btn{background:#2AA9E0;color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;white-space:nowrap;}
+  .tg-btn:hover{background:#1c8dbe;}
+  @media(max-width:680px){
+    header.site-header .wrap{justify-content:center;text-align:center;}
+    nav.main-nav{justify-content:center;gap:14px 18px;width:100%;order:3;}
+    nav.main-nav a{font-size:13px;}
+    .logo{order:1;}
+    .donate-btn,.tg-btn{order:2;}
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    padding:70px 24px 90px;text-align:center;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.25), transparent 55%),
+      linear-gradient(180deg,#0d1c33 0%, #1c3a63 35%, #3f6f9e 70%, #e8d9b0 100%);
+  }
+  .stars{position:absolute;inset:0;
+    background-image:radial-gradient(1px 1px at 20% 20%, #fff 100%, transparent),
+                      radial-gradient(1px 1px at 70% 10%, #fff 100%, transparent),
+                      radial-gradient(1px 1px at 40% 30%, #fff 100%, transparent),
+                      radial-gradient(1px 1px at 85% 25%, #fff 100%, transparent),
+                      radial-gradient(1px 1px at 10% 45%, #fff 100%, transparent),
+                      radial-gradient(1px 1px at 60% 5%, #fff 100%, transparent);
+    opacity:.6;}
+  .sky-scene{position:relative;height:260px;max-width:900px;margin:20px auto 10px;}
+  .sky-clouds{position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 90px 26px at 12% 25%, rgba(255,255,255,.55), transparent),
+      radial-gradient(ellipse 110px 30px at 78% 15%, rgba(255,255,255,.45), transparent),
+      radial-gradient(ellipse 80px 24px at 55% 70%, rgba(255,255,255,.4), transparent),
+      radial-gradient(ellipse 100px 26px at 30% 85%, rgba(255,255,255,.35), transparent),
+      radial-gradient(ellipse 70px 20px at 90% 60%, rgba(255,255,255,.35), transparent);
+  }
+  .plane{position:absolute;font-size:38px;top:38%;left:-15vw;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));
+    animation:flyAcross 13s linear infinite;will-change:transform;}
+  @keyframes flyAcross{
+    0%{transform:translate(0,0);opacity:0;}
+    6%{opacity:1;}
+    50%{transform:translate(65vw,-22px);opacity:1;}
+    94%{opacity:1;}
+    100%{transform:translate(130vw,0);opacity:0;}
+  }
+  .trail{position:absolute;top:40%;left:calc(-15vw - 130px);width:130px;height:2px;background:linear-gradient(90deg, transparent, rgba(255,255,255,.55));
+    animation:flyAcross 13s linear infinite;will-change:transform;}
+  @media(max-width:680px){ .sky-scene{height:180px;} }
+  .hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:900;letter-spacing:2px;text-shadow:0 6px 30px rgba(0,0,0,.35);position:relative;}
+  .hero .tagline{margin-top:10px;font-size:clamp(1rem,2vw,1.3rem);letter-spacing:4px;text-transform:uppercase;opacity:.9;font-weight:500;position:relative;}
+  .hero-card{
+    position:relative;max-width:290px;margin:26px auto 0;background:rgba(255,250,240,.97);color:var(--text);
+    border-radius:14px;padding:16px 18px;text-align:left;box-shadow:0 14px 40px rgba(0,0,0,.3);
+  }
+  .hero-card .close-x{position:absolute;top:8px;right:10px;background:none;border:none;font-size:14px;color:#999;}
+  .hero-card .hc-head{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;margin-bottom:8px;}
+  .hero-card .flag{font-size:26px;}
+  .hero-card .hc-row{font-size:13px;color:var(--muted);margin:2px 0;}
+  .hero-card .hc-row b{color:var(--text);}
+  .hc-more{margin-top:10px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:8px 0;font-weight:700;font-size:13px;}
+  .hc-more:hover{background:var(--navy2);}
+  .scroll-down{margin-top:36px;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);color:#fff;font-size:16px;position:relative;}
+
+  /* SECTION HEADERS */
+  section{padding:60px 0;}
+  .sec-title{text-align:center;font-size:14px;letter-spacing:3px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:34px;}
+  .sec-title:before,.sec-title:after{content:"";display:inline-block;width:26px;height:2px;background:var(--gold);vertical-align:middle;margin:0 10px;}
+
+  /* CONTINENTS */
+  .continent-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+  @media(max-width:900px){.continent-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.continent-grid{grid-template-columns:1fr;}}
+  .continent-card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(30,30,20,.08);border:2px solid transparent;transition:transform .2s, border-color .2s;}
+  .continent-card.active{border-color:var(--navy);transform:translateY(-3px);}
+  .continent-card .thumb{height:120px;display:flex;align-items:center;justify-content:center;position:relative;}
+  .continent-card .thumb svg{width:64px;height:64px;position:relative;z-index:2;}
+  .continent-card .cap{padding:12px 14px 16px;text-align:center;}
+  .continent-card .cap h3{font-size:14px;letter-spacing:1px;font-family:'Inter';font-weight:800;text-transform:uppercase;color:var(--navy);}
+  .show-btn{margin-top:10px;background:var(--gold);color:#fff;border:none;padding:8px 16px;border-radius:18px;font-size:12.5px;font-weight:700;}
+  .show-btn:hover{background:var(--gold-dark);}
+
+  .country-list-panel{margin-top:26px;background:var(--card);border-radius:16px;padding:26px 28px;box-shadow:0 6px 20px rgba(30,30,20,.08);}
+  .country-list-panel h3{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--navy);font-family:'Inter';font-weight:800;margin-bottom:16px;}
+  .country-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 20px;}
+  @media(max-width:800px){.country-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:480px){.country-grid{grid-template-columns:1fr;}}
+  .country-item{display:flex;align-items:center;gap:8px;padding:6px 4px;border:none;background:none;text-align:left;border-radius:6px;font-size:13.5px;color:var(--text);}
+  .country-item:hover{background:#f5f1e4;color:var(--navy);}
+  .country-item .flag{font-size:17px;}
+  .panel-footer{text-align:center;margin-top:18px;}
+  .all-btn{background:#fff;border:1.5px solid var(--navy);color:var(--navy);padding:9px 22px;border-radius:20px;font-weight:700;font-size:13px;}
+  .all-btn:hover{background:var(--navy);color:#fff;}
+
+  /* BUDGET */
+  .budget-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start;}
+  @media(max-width:860px){.budget-layout{grid-template-columns:1fr;}}
+  .budget-target{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:14px;font-size:13px;color:var(--muted);}
+  .budget-target select{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;}
+  .budget-rows{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 6px 18px rgba(30,30,20,.07);}
+  .budget-row{display:grid;grid-template-columns:22px 1.4fr 1fr .8fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);}
+  .budget-row:last-child{border-bottom:none;}
+  @media(max-width:480px){
+    .budget-row{grid-template-columns:20px 1fr;grid-template-areas:"idx label" "amt amt" "cur cur";row-gap:6px;padding:10px 0;}
+    .budget-row .idx{grid-area:idx;}
+    .budget-row label{grid-area:label;}
+    .budget-row .b-amount{grid-area:amt;width:100%;}
+    .budget-row .b-currency{grid-area:cur;width:100%;}
+  }
+  .budget-row .idx{color:var(--muted);font-size:12px;}
+  .budget-row label{font-size:14px;font-weight:600;}
+  .budget-row input, .budget-row select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fbfaf6;}
+  .totals{display:flex;flex-direction:column;gap:14px;}
+  .total-card{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 6px 18px rgba(30,30,20,.07);display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid transparent;}
+  .total-card.highlight{border-color:var(--gold);}
+  .total-card .t-name{font-weight:700;font-size:15px;}
+  .total-card .t-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+  .total-card .t-val{font-size:19px;font-weight:800;color:var(--navy);white-space:nowrap;}
+  .budget-note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.5;text-align:center;}
+
+  /* KNOWLEDGE */
+  .know-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.know-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.know-grid{grid-template-columns:1fr;}}
+  .know-card{background:var(--card);border-radius:14px;padding:22px 20px;text-align:center;box-shadow:0 6px 18px rgba(30,30,20,.07);}
+  .know-card .ic{font-size:34px;margin-bottom:10px;}
+  .know-card h3{font-size:16px;font-family:'Inter';font-weight:800;margin-bottom:8px;}
+  .know-card p{font-size:13px;color:var(--muted);line-height:1.5;min-height:54px;}
+  .know-card button{margin-top:10px;background:none;border:1.5px solid var(--navy);color:var(--navy);padding:7px 16px;border-radius:18px;font-size:12.5px;font-weight:700;}
+  .know-card button:hover{background:var(--navy);color:#fff;}
+
+  /* CONVERTER */
+  .conv-box{background:var(--card);border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(30,30,20,.08);
+    display:grid;grid-template-columns:1fr 1.3fr auto 1.3fr 1fr;gap:12px;align-items:center;}
+  @media(max-width:760px){.conv-box{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.conv-box{grid-template-columns:1fr;}.swap-btn{justify-self:center;}}
+  .conv-box input, .conv-box select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fbfaf6;width:100%;}
+  .swap-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:16px;justify-self:center;}
+  .swap-btn:hover{background:var(--navy);color:#fff;}
+  .conv-result{font-weight:800;color:var(--navy);background:#fbfaf6;}
+  .conv-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:12px;flex-wrap:wrap;gap:6px;}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:#e9e6dd;padding:50px 0 20px;}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px;}
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;}}
+  footer h4{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#c9bd9c;margin-bottom:14px;}
+  footer .flogo{display:flex;align-items:center;gap:8px;font-weight:800;font-family:'Inter';margin-bottom:10px;}
+  footer p{font-size:13px;line-height:1.6;color:#b8b3a6;max-width:260px;}
+  footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+  footer ul a{font-size:13.5px;color:#d8d3c6;}
+  footer ul a:hover{color:#fff;text-decoration:underline;}
+  .social-row{display:flex;gap:10px;margin-top:6px;}
+  .social-row a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:16px;}
+  .social-row a:hover{background:var(--gold);}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:16px;display:flex;justify-content:space-between;font-size:12px;color:#9a9585;flex-wrap:wrap;gap:8px;}
+
+  /* MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(20,20,15,.55);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;}
+  .modal{background:#fff;max-width:440px;width:100%;border-radius:16px;padding:28px;position:relative;max-height:85vh;overflow-y:auto;}
+  .modal-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:18px;color:#999;}
+  .modal h2{font-size:20px;margin-bottom:4px;font-family:'Inter';font-weight:800;color:var(--navy);}
+  .modal .m-flag{font-size:40px;margin-bottom:8px;}
+  .modal .m-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .modal .m-row span:first-child{color:var(--muted);}
+  .modal .m-row span:last-child{font-weight:700;text-align:right;}
+  .modal .wiki-link{display:inline-block;margin-top:16px;font-size:13px;font-weight:700;color:var(--navy);text-decoration:underline;}
+  .modal .m-text{font-size:13.5px;line-height:1.7;color:var(--text);}
+  .modal .m-text li{margin-bottom:6px;}
+  .modal .m-disclaimer{margin-top:14px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="logo"><span class="icon">✈️</span><div>ТОЧКА ВЫХОДА<span>Выход есть всегда</span></div></div>
+    <nav class="main-nav">
+      <a href="#countries">Страны</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#knowledge">Разделы</a>
+      <a href="#converter">Конвертер</a>
+    </nav>
+    <a class="donate-btn" href="https://pay.cloudtips.ru/p/99b7c51c" target="_blank" rel="noopener">☕ Поддержать</a>
+    <a class="tg-btn" href="https://t.me/+AZoI-DPCxTI1MDRi" target="_blank" rel="noopener">📨 Телеграм-канал</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="stars"></div>
+  <div class="wrap" style="position:relative;">
+    <h1>ТОЧКА ВЫХОДА</h1>
+    <p class="tagline">Выход есть всегда</p>
+    <div class="sky-scene">
+      <div class="sky-clouds"></div>
+      <div class="trail"></div>
+      <div class="plane">✈️</div>
+    </div>
+
+    <div class="hero-card" id="heroCard"></div>
+
+    <div><button class="scroll-down" onclick="document.getElementById('countries').scrollIntoView()">↓</button></div>
+  </div>
+</section>
+
+<section class="countries-section" id="countries">
+  <div class="wrap">
+    <h2 class="sec-title">Выбери страну</h2>
+    <div class="continent-grid" id="continentGrid"></div>
+    <div class="country-list-panel hidden" id="countryPanel">
+      <h3 id="panelTitle"></h3>
+      <div class="country-grid" id="countryGrid"></div>
+      <div class="panel-footer"><button class="all-btn" id="showAllBtn"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="budget-section" id="calculator">
+  <div class="wrap">
+    <h2 class="sec-title">Ориентировочный бюджет</h2>
+    <div class="budget-target">
+      <span>Итоговая валюта:</span>
+      <select id="budgetTarget"></select>
+    </div>
+    <div class="budget-layout">
+      <div class="budget-rows" id="budgetRows"></div>
+      <div class="totals">
+        <div class="total-card">
+          <div><div class="t-name">Минимальный</div><div class="t-sub">Билет + Документы + Страховка</div></div>
+          <div class="t-val" id="totalMin">—</div>
+        </div>
+        <div class="total-card">
+          <div><div class="t-name">Реалистичный</div><div class="t-sub">Минимальный + Жильё + Еда + Транспорт</div></div>
+          <div class="t-val" id="totalReal">—</div>
+        </div>
+        <div class="total-card highlight">
+          <div><div class="t-name">С запасом</div><div class="t-sub">Все статьи + Резерв</div></div>
+          <div class="t-val" id="totalFull">—</div>
+        </div>
+        <div class="budget-note">Расчёт является ориентировочным. Реальные расходы зависят от страны, города, сезона, документов и личной ситуации.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="knowledge-section" id="knowledge">
+  <div class="wrap">
+    <h2 class="sec-title">База знаний</h2>
+    <div class="know-grid" id="knowGrid"></div>
+  </div>
+</section>
+
+<section class="converter-section" id="converter">
+  <div class="wrap">
+    <h2 class="sec-title">Конвертер валют</h2>
+    <div class="conv-box">
+      <input type="number" id="convAmount" value="1" min="0" step="any">
+      <select id="convFrom"></select>
+      <button class="swap-btn" id="swapBtn">⇄</button>
+      <select id="convTo"></select>
+      <input class="conv-result" id="convResult" readonly>
+    </div>
+    <div class="conv-meta">
+      <span id="rateLine"></span>
+      <span id="updatedLine"></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="flogo"><span>✈️</span>ТОЧКА ВЫХОДА</div>
+        <p>Единая платформа для тех, кто мечтает о новых горизонтах. Выход есть всегда.</p>
+        <div class="social-row">
+          <a href="https://t.me/+AZoI-DPCxTI1MDRi" target="_blank" rel="noopener" title="Телеграм-канал">📨</a>
+          <a href="https://pay.cloudtips.ru/p/99b7c51c" target="_blank" rel="noopener" title="Поддержать проект">☕</a>
+        </div>
+      </div>
+      <div>
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="#">Главная</a></li>
+          <li><a href="#countries">Страны</a></li>
+          <li><a href="#calculator">Калькулятор</a></li>
+          <li><a href="#knowledge">Разделы</a></li>
+          <li><a href="#converter">Конвертер</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul id="footKnowLinks"></ul>
+      </div>
+      <div>
+        <h4>Проект</h4>
+        <ul>
+          <li>Полностью бесплатно</li>
+          <li>Без регистрации</li>
+          <li>Анонимно</li>
+          <li><a href="https://t.me/+AZoI-DPCxTI1MDRi" target="_blank" rel="noopener">Телеграм-канал →</a></li>
+          <li><a href="https://pay.cloudtips.ru/p/99b7c51c" target="_blank" rel="noopener">Поддержать проект →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Точка Выхода. Все права защищены.</span>
+      <span>Выход есть всегда ❤</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+function flagEmoji(code){
+  return [...code.toUpperCase()].map(c=>String.fromCodePoint(127397+c.charCodeAt())).join('');
+}
+
+// [name, iso2, capital, currencyCode, language]
+const RAW = {
+europe:[
+["Албания","AL","Тирана","ALL","Албанский"],["Андорра","AD","Андорра-ла-Велья","EUR","Каталанский"],
+["Австрия","AT","Вена","EUR","Немецкий"],["Беларусь","BY","Минск","BYN","Белорусский, русский"],
+["Бельгия","BE","Брюссель","EUR","Нидерландский, французский, немецкий"],["Болгария","BG","София","BGN","Болгарский"],
+["Хорватия","HR","Загреб","EUR","Хорватский"],["Кипр","CY","Никосия","EUR","Греческий, турецкий"],
+["Чехия","CZ","Прага","CZK","Чешский"],["Дания","DK","Копенгаген","DKK","Датский"],
+["Эстония","EE","Таллин","EUR","Эстонский"],["Финляндия","FI","Хельсинки","EUR","Финский, шведский"],
+["Франция","FR","Париж","EUR","Французский"],["Германия","DE","Берлин","EUR","Немецкий"],
+["Греция","GR","Афины","EUR","Греческий"],["Ватикан","VA","Ватикан","EUR","Итальянский, латынь"],
+["Венгрия","HU","Будапешт","HUF","Венгерский"],["Исландия","IS","Рейкьявик","ISK","Исландский"],
+["Ирландия","IE","Дублин","EUR","Ирландский, английский"],["Италия","IT","Рим","EUR","Итальянский"],
+["Казахстан","KZ","Астана","KZT","Казахский, русский"],["Латвия","LV","Рига","EUR","Латышский"],
+["Литва","LT","Вильнюс","EUR","Литовский"],["Лихтенштейн","LI","Вадуц","CHF","Немецкий"],
+["Люксембург","LU","Люксембург","EUR","Люксембургский, французский, немецкий"],["Мальта","MT","Валлетта","EUR","Мальтийский, английский"],
+["Молдова","MD","Кишинёв","MDL","Румынский"],["Монако","MC","Монако","EUR","Французский"],
+["Нидерланды","NL","Амстердам","EUR","Нидерландский"],["Северная Македония","MK","Скопье","MKD","Македонский"],
+["Норвегия","NO","Осло","NOK","Норвежский"],["Польша","PL","Варшава","PLN","Польский"],
+["Португалия","PT","Лиссабон","EUR","Португальский"],["Румыния","RO","Бухарест","RON","Румынский"],
+["Россия","RU","Москва","RUB","Русский"],["Сан-Марино","SM","Сан-Марино","EUR","Итальянский"],
+["Сербия","RS","Белград","RSD","Сербский"],["Словакия","SK","Братислава","EUR","Словацкий"],
+["Словения","SI","Любляна","EUR","Словенский"],["Испания","ES","Мадрид","EUR","Испанский"],
+["Швеция","SE","Стокгольм","SEK","Шведский"],["Швейцария","CH","Берн","CHF","Немецкий, французский, итальянский"],
+["Турция","TR","Анкара","TRY","Турецкий"],["Украина","UA","Киев","UAH","Украинский"],
+["Великобритания","GB","Лондон","GBP","Английский"]
+],
+asia:[
+["Китай","CN","Пекин","CNY","Китайский"],["Япония","JP","Токио","JPY","Японский"],
+["Южная Корея","KR","Сеул","KRW","Корейский"],["Индия","IN","Нью-Дели","INR","Хинди, английский"],
+["Таиланд","TH","Бангкок","THB","Тайский"],["Вьетнам","VN","Ханой","VND","Вьетнамский"],
+["Индонезия","ID","Джакарта","IDR","Индонезийский"],["Малайзия","MY","Куала-Лумпур","MYR","Малайский"],
+["Сингапур","SG","Сингапур","SGD","Английский, малайский, китайский, тамильский"],["Филиппины","PH","Манила","PHP","Филиппинский, английский"],
+["ОАЭ","AE","Абу-Даби","AED","Арабский"],["Саудовская Аравия","SA","Эр-Рияд","SAR","Арабский"],
+["Катар","QA","Доха","QAR","Арабский"],["Израиль","IL","Иерусалим","ILS","Иврит, арабский"],
+["Грузия","GE","Тбилиси","GEL","Грузинский"],["Армения","AM","Ереван","AMD","Армянский"],
+["Азербайджан","AZ","Баку","AZN","Азербайджанский"],["Узбекистан","UZ","Ташкент","UZS","Узбекский"],
+["Киргизия","KG","Бишкек","KGS","Киргизский, русский"],["Таджикистан","TJ","Душанбе","TJS","Таджикский"],
+["Туркменистан","TM","Ашхабад","TMT","Туркменский"],["Монголия","MN","Улан-Батор","MNT","Монгольский"],
+["Шри-Ланка","LK","Коломбо","LKR","Сингальский, тамильский"],["Непал","NP","Катманду","NPR","Непальский"],
+["Пакистан","PK","Исламабад","PKR","Урду, английский"],["Бангладеш","BD","Дакка","BDT","Бенгальский"],
+["Камбоджа","KH","Пномпень","KHR","Кхмерский"],["Лаос","LA","Вьентьян","LAK","Лаосский"],
+["Бахрейн","BH","Манама","BHD","Арабский"],["Кувейт","KW","Эль-Кувейт","KWD","Арабский"],
+["Оман","OM","Маскат","OMR","Арабский"],["Иордания","JO","Амман","JOD","Арабский"]
+],
+america:[
+["США","US","Вашингтон","USD","Английский"],["Канада","CA","Оттава","CAD","Английский, французский"],
+["Мексика","MX","Мехико","MXN","Испанский"],["Бразилия","BR","Бразилиа","BRL","Португальский"],
+["Аргентина","AR","Буэнос-Айрес","ARS","Испанский"],["Чили","CL","Сантьяго","CLP","Испанский"],
+["Колумбия","CO","Богота","COP","Испанский"],["Перу","PE","Лима","PEN","Испанский"],
+["Уругвай","UY","Монтевидео","UYU","Испанский"],["Парагвай","PY","Асунсьон","PYG","Испанский, гуарани"],
+["Эквадор","EC","Кито","USD","Испанский"],["Боливия","BO","Сукре","BOB","Испанский"],
+["Венесуэла","VE","Каракас","VES","Испанский"],["Панама","PA","Панама","PAB","Испанский"],
+["Коста-Рика","CR","Сан-Хосе","CRC","Испанский"],["Гватемала","GT","Гватемала","GTQ","Испанский"],
+["Куба","CU","Гавана","CUP","Испанский"],["Доминикана","DO","Санто-Доминго","DOP","Испанский"],
+["Ямайка","JM","Кингстон","JMD","Английский"],["Гондурас","HN","Тегусигальпа","HNL","Испанский"],
+["Никарагуа","NI","Манагуа","NIO","Испанский"],["Сальвадор","SV","Сан-Сальвадор","USD","Испанский"],
+["Белиз","BZ","Бельмопан","BZD","Английский"],["Тринидад и Тобаго","TT","Порт-оф-Спейн","TTD","Английский"],
+["Багамы","BS","Нассау","BSD","Английский"]
+],
+africa:[
+["Египет","EG","Каир","EGP","Арабский"],["Марокко","MA","Рабат","MAD","Арабский"],
+["Тунис","TN","Тунис","TND","Арабский"],["Алжир","DZ","Алжир","DZD","Арабский"],
+["Ливия","LY","Триполи","LYD","Арабский"],["ЮАР","ZA","Претория","ZAR","Английский, африкаанс, зулу"],
+["Нигерия","NG","Абуджа","NGN","Английский"],["Кения","KE","Найроби","KES","Английский, суахили"],
+["Танзания","TZ","Додома","TZS","Суахили, английский"],["Эфиопия","ET","Аддис-Абеба","ETB","Амхарский"],
+["Гана","GH","Аккра","GHS","Английский"],["Уганда","UG","Кампала","UGX","Английский"],
+["Сенегал","SN","Дакар","XOF","Французский"],["Кот-д'Ивуар","CI","Ямусукро","XOF","Французский"],
+["Камерун","CM","Яунде","XAF","Французский, английский"],["Зимбабве","ZW","Хараре","ZWL","Английский"],
+["Замбия","ZM","Лусака","ZMW","Английский"],["Намибия","NA","Виндхук","NAD","Английский"],
+["Ботсвана","BW","Габороне","BWP","Английский"],["Мозамбик","MZ","Мапуту","MZN","Португальский"],
+["Руанда","RW","Кигали","RWF","Киньяруанда, английский, французский"],["Маврикий","MU","Порт-Луи","MUR","Английский, французский"],
+["Сейшелы","SC","Виктория","SCR","Английский, французский"],["Мадагаскар","MG","Антананариву","MGA","Малагасийский, французский"],
+["Ангола","AO","Луанда","AOA","Португальский"],["Судан","SD","Хартум","SDG","Арабский"],
+["Мали","ML","Бамако","XOF","Французский"],["ДР Конго","CD","Киншаса","CDF","Французский"]
+],
+oceania:[
+["Австралия","AU","Канберра","AUD","Английский"],["Новая Зеландия","NZ","Веллингтон","NZD","Английский"],
+["Фиджи","FJ","Сува","FJD","Английский, фиджийский"],["Папуа — Новая Гвинея","PG","Порт-Морсби","PGK","Английский"],
+["Самоа","WS","Апиа","WST","Самоанский, английский"],["Тонга","TO","Нукуалофа","TOP","Тонганский, английский"],
+["Вануату","VU","Порт-Вила","VUV","Бислама, английский, французский"],["Соломоновы Острова","SB","Хониара","SBD","Английский"],
+["Палау","PW","Нгерулмуд","USD","Палау, английский"],["Микронезия","FM","Паликир","USD","Английский"],
+["Маршалловы Острова","MH","Маджуро","USD","Маршалльский, английский"],["Кирибати","KI","Тарава","AUD","Английский, гилбертский"],
+["Науру","NR","Ярен","AUD","Науру, английский"],["Тувалу","TV","Фунафути","AUD","Тувалу, английский"]
+]
+};
+
+const CONTINENT_META = {
+europe:{title:"Европы", icon:"europe"},
+asia:{title:"Азии", icon:"asia"},
+america:{title:"Америки", icon:"america"},
+africa:{title:"Африки", icon:"africa"},
+oceania:{title:"Австралии и Океании", icon:"oceania"}
+};
+
+const CUR_NAMES = {
+USD:"Доллар США",EUR:"Евро",RUB:"Российский рубль",GBP:"Фунт стерлингов",PLN:"Польский злотый",
+CZK:"Чешская крона",HUF:"Венгерский форинт",DKK:"Датская крона",NOK:"Норвежская крона",SEK:"Шведская крона",
+CHF:"Швейцарский франк",TRY:"Турецкая лира",UAH:"Украинская гривна",BGN:"Болгарский лев",RON:"Румынский лей",
+ISK:"Исландская крона",BYN:"Белорусский рубль",MDL:"Молдавский лей",MKD:"Македонский денар",RSD:"Сербский динар",
+ALL:"Албанский лек",KZT:"Казахстанский тенге",GEL:"Грузинский лари",AMD:"Армянский драм",AZN:"Азербайджанский манат",
+UZS:"Узбекский сум",KGS:"Киргизский сом",TJS:"Таджикский сомони",TMT:"Туркменский манат",MNT:"Монгольский тугрик",
+LKR:"Шри-ланкийская рупия",NPR:"Непальская рупия",PKR:"Пакистанская рупия",BDT:"Бангладешская така",KHR:"Камбоджийский риель",
+LAK:"Лаосский кип",BHD:"Бахрейнский динар",KWD:"Кувейтский динар",OMR:"Оманский риал",JOD:"Иорданский динар",
+SAR:"Саудовский риял",QAR:"Катарский риал",AED:"Дирхам ОАЭ",ILS:"Израильский шекель",CNY:"Китайский юань",
+JPY:"Японская иена",KRW:"Южнокорейская вона",INR:"Индийская рупия",THB:"Тайский бат",VND:"Вьетнамский донг",
+IDR:"Индонезийская рупия",MYR:"Малайзийский ринггит",SGD:"Сингапурский доллар",PHP:"Филиппинское песо",CAD:"Канадский доллар",
+MXN:"Мексиканское песо",BRL:"Бразильский реал",ARS:"Аргентинское песо",CLP:"Чилийское песо",COP:"Колумбийское песо",
+PEN:"Перуанский соль",UYU:"Уругвайское песо",PYG:"Парагвайский гуарани",BOB:"Боливиано",VES:"Венесуэльский боливар",
+PAB:"Панамский бальбоа",CRC:"Костариканский колон",GTQ:"Гватемальский кетсаль",CUP:"Кубинское песо",DOP:"Доминиканское песо",
+JMD:"Ямайский доллар",HNL:"Гондурасская лемпира",NIO:"Никарагуанская кордоба",BZD:"Белизский доллар",TTD:"Доллар Тринидада и Тобаго",
+BSD:"Багамский доллар",EGP:"Египетский фунт",MAD:"Марокканский дирхам",TND:"Тунисский динар",DZD:"Алжирский динар",
+LYD:"Ливийский динар",ZAR:"Южноафриканский рэнд",NGN:"Нигерийская найра",KES:"Кенийский шиллинг",TZS:"Танзанийский шиллинг",
+ETB:"Эфиопский быр",GHS:"Ганский седи",UGX:"Угандийский шиллинг",XOF:"Франк КФА (Запад. Африка)",XAF:"Франк КФА (Центр. Африка)",
+ZWL:"Доллар Зимбабве",ZMW:"Замбийская квача",NAD:"Намибийский доллар",BWP:"Ботсванская пула",MZN:"Мозамбикский метикал",
+RWF:"Руандийский франк",MUR:"Маврикийская рупия",SCR:"Сейшельская рупия",MGA:"Малагасийский ариари",AOA:"Ангольская кванза",
+SDG:"Суданский фунт",CDF:"Конголезский франк",AUD:"Австралийский доллар",NZD:"Новозеландский доллар",FJD:"Фиджийский доллар",
+PGK:"Кина Папуа — Новой Гвинеи",WST:"Самоанская тала",TOP:"Тонганская паанга",VUV:"Вануатский вату",SBD:"Доллар Соломоновых Островов"
+};
+
+// static fallback rates: units of CODE per 1 USD
+let RATES = {
+USD:1,EUR:.92,RUB:90,GBP:.79,PLN:4.0,CZK:23.5,HUF:380,DKK:6.9,NOK:10.7,SEK:10.5,CHF:.88,TRY:34,UAH:41,
+BGN:1.8,RON:4.6,ISK:138,BYN:3.3,MDL:17.8,MKD:56.5,RSD:108,ALL:92,KZT:480,GEL:2.7,AMD:390,AZN:1.7,UZS:12700,
+KGS:87,TJS:10.9,TMT:3.5,MNT:3450,LKR:300,NPR:133,PKR:278,BDT:118,KHR:4100,LAK:21600,BHD:.376,KWD:.308,
+OMR:.385,JOD:.709,SAR:3.75,QAR:3.64,AED:3.67,ILS:3.7,CNY:7.24,JPY:151,KRW:1340,INR:83.4,THB:35.2,VND:25400,
+IDR:15700,MYR:4.7,SGD:1.35,PHP:58.7,CAD:1.36,MXN:17.1,BRL:5.4,ARS:950,CLP:950,COP:4100,PEN:3.75,UYU:39.5,
+PYG:7500,BOB:6.9,VES:36.5,PAB:1.0,CRC:520,GTQ:7.8,CUP:24,DOP:59,JMD:155,HNL:24.7,NIO:36.8,BZD:2.0,TTD:6.8,
+BSD:1.0,EGP:48,MAD:10.0,TND:3.1,DZD:134,LYD:4.85,ZAR:18.4,NGN:1550,KES:129,TZS:2650,ETB:118,GHS:15.4,
+UGX:3750,XOF:605,XAF:605,ZWL:26000,ZMW:26.5,NAD:18.4,BWP:13.6,MZN:63.9,RWF:1350,MUR:46,SCR:13.6,MGA:4450,
+AOA:900,SDG:601,CDF:2870,AUD:1.52,NZD:1.65,FJD:2.26,PGK:3.9,WST:2.75,TOP:2.36,VUV:119,SBD:8.4
+};
+let ratesLive = false;
+
+const COUNTRIES = {};
+Object.keys(RAW).forEach(cont=>{
+  COUNTRIES[cont] = RAW[cont].map(r=>({name:r[0],iso:r[1],capital:r[2],currency:r[3],lang:r[4],continent:cont}));
+});
+const ALL_COUNTRIES = Object.values(COUNTRIES).flat();
+
+/* ================= CONTINENT ICONS ================= */
+const ICONS = {
+europe:`<svg viewBox="0 0 100 100"><rect x="40" y="30" width="20" height="55" fill="#2a3a5c"/><rect x="35" y="20" width="30" height="12" fill="#2a3a5c"/><circle cx="50" cy="15" r="7" fill="#fff" stroke="#2a3a5c" stroke-width="2"/><polygon points="50,2 46,15 54,15" fill="#2a3a5c"/><rect x="30" y="85" width="40" height="6" fill="#8f7040"/></svg>`,
+asia:`<svg viewBox="0 0 100 100"><circle cx="78" cy="20" r="10" fill="#e7b25c"/><polygon points="50,20 85,85 15,85" fill="#3f6f9e"/><polygon points="50,20 60,42 40,42" fill="#fff"/><rect x="0" y="85" width="100" height="6" fill="#c9bd9c"/></svg>`,
+america:`<svg viewBox="0 0 100 100"><rect x="40" y="45" width="20" height="40" fill="#3f7d4a"/><rect x="35" y="40" width="30" height="6" fill="#2a3a5c"/><polygon points="50,10 43,40 57,40" fill="#2a3a5c"/><g fill="#e7b25c"><rect x="47" y="4" width="6" height="8"/><rect x="41" y="8" width="5" height="8" transform="rotate(-20 43 12)"/><rect x="54" y="8" width="5" height="8" transform="rotate(20 57 12)"/></g><rect x="20" y="85" width="60" height="6" fill="#8f7040"/></svg>`,
+africa:`<svg viewBox="0 0 100 100"><circle cx="78" cy="18" r="9" fill="#e7b25c"/><polygon points="30,85 48,35 66,85" fill="#c9a15a"/><polygon points="52,85 66,45 80,85" fill="#b08a4e"/><rect x="10" y="85" width="80" height="6" fill="#8f7040"/></svg>`,
+oceania:`<svg viewBox="0 0 100 100"><path d="M20 85 Q30 40 45 85 Z" fill="#e9e6dd"/><path d="M38 85 Q52 30 65 85 Z" fill="#fff"/><path d="M55 85 Q68 45 82 85 Z" fill="#e9e6dd"/><rect x="5" y="85" width="90" height="6" fill="#3f6f9e"/></svg>`
+};
+
+/* ================= RENDER CONTINENTS ================= */
+const contGrid = document.getElementById('continentGrid');
+Object.keys(CONTINENT_META).forEach(key=>{
+  const meta = CONTINENT_META[key];
+  const card = document.createElement('div');
+  card.className='continent-card';
+  card.innerHTML = `
+    <div class="thumb" style="background:linear-gradient(135deg,#dfe9f2,#f3ecd8);">${ICONS[meta.icon]}</div>
+    <div class="cap">
+      <h3>${key==='america'?'Америка':key==='europe'?'Европа':key==='asia'?'Азия':key==='africa'?'Африка':'Австралия и Океания'}</h3>
+      <button class="show-btn" data-cont="${key}">Показать страны</button>
+    </div>`;
+  contGrid.appendChild(card);
+});
+
+let currentContinent = null;
+let showingAll = false;
+const INITIAL_COUNT = 24;
+
+contGrid.addEventListener('click', e=>{
+  const btn = e.target.closest('.show-btn');
+  if(!btn) return;
+  const cont = btn.dataset.cont;
+  document.querySelectorAll('.continent-card').forEach(c=>c.classList.remove('active'));
+  btn.closest('.continent-card').classList.add('active');
+  currentContinent = cont;
+  showingAll = false;
+  renderCountryPanel();
+  document.getElementById('countryPanel').scrollIntoView({behavior:'smooth', block:'nearest'});
+});
+
+function renderCountryPanel(){
+  const panel = document.getElementById('countryPanel');
+  panel.classList.remove('hidden');
+  const meta = CONTINENT_META[currentContinent];
+  document.getElementById('panelTitle').textContent = 'Страны ' + meta.title;
+  const list = COUNTRIES[currentContinent];
+  const shown = showingAll ? list : list.slice(0, INITIAL_COUNT);
+  const grid = document.getElementById('countryGrid');
+  grid.innerHTML = '';
+  shown.forEach(c=>{
+    const b = document.createElement('button');
+    b.className='country-item';
+    b.innerHTML = `<span class="flag">${flagEmoji(c.iso)}</span><span>${c.name}</span>`;
+    b.addEventListener('click', ()=>openCountryModal(c));
+    grid.appendChild(b);
+  });
+  const allBtn = document.getElementById('showAllBtn');
+  allBtn.textContent = showingAll ? 'Свернуть список' : `Показать все страны ${meta.title}`;
+  allBtn.onclick = ()=>{ showingAll = !showingAll; renderCountryPanel(); };
+}
+
+/* ================= MODAL ================= */
+const overlay = document.getElementById('modalOverlay');
+const modalContent = document.getElementById('modalContent');
+document.getElementById('modalClose').onclick = ()=>overlay.classList.add('hidden');
+overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.classList.add('hidden'); });
+
+function openCountryModal(c){
+  const curName = CUR_NAMES[c.currency] || c.currency;
+  modalContent.innerHTML = `
+    <div class="m-flag">${flagEmoji(c.iso)}</div>
+    <h2>${c.name}</h2>
+    <div class="m-row"><span>Столица</span><span>${c.capital}</span></div>
+    <div class="m-row"><span>Валюта</span><span>${c.currency} — ${curName}</span></div>
+    <div class="m-row"><span>Язык</span><span>${c.lang}</span></div>
+    <div class="m-row"><span>Регион</span><span>${CONTINENT_META[c.continent].title}</span></div>
+    <a class="wiki-link" href="https://ru.wikipedia.org/wiki/${encodeURIComponent(c.name)}" target="_blank" rel="noopener">Подробнее в Википедии →</a>
+    <div class="m-disclaimer">Визовые условия и правила въезда часто меняются — уточняйте актуальные требования на сайте посольства нужной страны перед поездкой.</div>
+  `;
+  overlay.classList.remove('hidden');
+}
+
+/* Hero mini card — showcases a featured country */
+const FEATURED = COUNTRIES.europe.find(c=>c.name==='Исландия') || ALL_COUNTRIES[0];
+function renderHeroCard(c){
+  const el = document.getElementById('heroCard');
+  const curName = CUR_NAMES[c.currency] || c.currency;
+  el.innerHTML = `
+    <button class="close-x" id="heroClose">✕</button>
+    <div class="hc-head"><span class="flag">${flagEmoji(c.iso)}</span>${c.name}</div>
+    <div class="hc-row">Столица: <b>${c.capital}</b></div>
+    <div class="hc-row">Валюта: <b>${c.currency}</b></div>
+    <div class="hc-row">Язык: <b>${c.lang}</b></div>
+    <button class="hc-more" id="heroMore">Подробнее</button>
+  `;
+  document.getElementById('heroClose').onclick = ()=>el.classList.add('hidden');
+  document.getElementById('heroMore').onclick = ()=>openCountryModal(c);
+}
+renderHeroCard(FEATURED);
+
+/* ================= BUDGET CALCULATOR ================= */
+const BUDGET_ROWS = [
+{id:1,label:'Билет',amount:800,currency:'USD'},
+{id:2,label:'Первое жильё',amount:1200,currency:'USD'},
+{id:3,label:'Депозит',amount:600,currency:'USD'},
+{id:4,label:'Документы',amount:150,currency:'USD'},
+{id:5,label:'Страховка',amount:200,currency:'USD'},
+{id:6,label:'Еда',amount:400,currency:'USD'},
+{id:7,label:'Транспорт',amount:100,currency:'USD'},
+{id:8,label:'Резерв',amount:500,currency:'USD'}
+];
+
+function currencyOptions(selected){
+  return Object.keys(CUR_NAMES).sort().map(code=>
+    `<option value="${code}" ${code===selected?'selected':''}>${code} — ${CUR_NAMES[code]}</option>`
+  ).join('');
+}
+
+const budgetRowsEl = document.getElementById('budgetRows');
+BUDGET_ROWS.forEach(row=>{
+  const div = document.createElement('div');
+  div.className='budget-row';
+  div.innerHTML = `
+    <span class="idx">${row.id}</span>
+    <label>${row.label}</label>
+    <input type="number" min="0" step="any" value="${row.amount}" data-id="${row.id}" class="b-amount">
+    <select data-id="${row.id}" class="b-currency">${currencyOptions(row.currency)}</select>
+  `;
+  budgetRowsEl.appendChild(div);
+});
+document.getElementById('budgetTarget').innerHTML = currencyOptions('USD');
+
+function convert(amount, from, to){
+  if(!RATES[from] || !RATES[to]) return 0;
+  const usd = amount / RATES[from];
+  return usd * RATES[to];
+}
+function fmt(n, code){
+  return Math.round(n).toLocaleString('ru-RU') + ' ' + code;
+}
+
+function computeBudget(){
+  const target = document.getElementById('budgetTarget').value;
+  const vals = {};
+  BUDGET_ROWS.forEach(row=>{
+    const amtInput = budgetRowsEl.querySelector(`.b-amount[data-id="${row.id}"]`);
+    const curSelect = budgetRowsEl.querySelector(`.b-currency[data-id="${row.id}"]`);
+    const amount = parseFloat(amtInput.value) || 0;
+    const currency = curSelect.value;
+    vals[row.id] = convert(amount, currency, target);
+  });
+  const minimal = vals[1] + vals[4] + vals[5];
+  const realistic = minimal + vals[2] + vals[6] + vals[7];
+  const full = vals[1]+vals[2]+vals[3]+vals[4]+vals[5]+vals[6]+vals[7]+vals[8];
+  document.getElementById('totalMin').textContent = fmt(minimal, target);
+  document.getElementById('totalReal').textContent = fmt(realistic, target);
+  document.getElementById('totalFull').textContent = fmt(full, target);
+}
+budgetRowsEl.addEventListener('input', computeBudget);
+budgetRowsEl.addEventListener('change', computeBudget);
+document.getElementById('budgetTarget').addEventListener('change', computeBudget);
+
+/* ================= KNOWLEDGE BASE ================= */
+const KNOWLEDGE = [
+{icon:'🪪', title:'Документы', desc:'Паспорт, визы, ВНЖ, справки, доверенности, апостиль и другое.',
+ details:[
+  'Проверьте срок действия загранпаспорта — у многих стран требование "от 6 месяцев после въезда".',
+  'Уточните тип визы: туристическая, рабочая, студенческая, по воссоединению семьи или ВНЖ за инвестиции.',
+  'Апостиль и нотариальный перевод документов (дипломы, свидетельства) часто требуются заранее — это может занять недели.',
+  'Соберите доверенности на оставшееся имущество и дела в стране выезда, если уезжаете надолго.',
+  'Сделайте копии всех документов в облаке — это упростит восстановление при утере.'
+ ]},
+{icon:'💼', title:'Работа', desc:'Поиск работы, удалёнка, учёба и другие варианты.',
+ details:[
+  'Уточните, разрешает ли ваш визовый статус работать по найму, на фрилансе или требует отдельного рабочего разрешения.',
+  'Изучите локальные и международные job-борды под свою профессию и язык.',
+  'Удалённая работа на иностранного работодателя обычно проще с точки зрения визы, но проверьте налоговые последствия.',
+  'Подтверждение диплома (нострификация) может понадобиться для регулируемых профессий (медицина, право, инженерия).',
+  'Соберите портфолио и резюме в формате, привычном для новой страны.'
+ ]},
+{icon:'🎓', title:'Учёба', desc:'Университеты, языковые курсы, поступление и подтверждение документов.',
+ details:[
+  'Студенческая виза часто даёт больше свободы для последующего трудоустройства — уточняйте правила конкретной страны.',
+  'Языковые курсы (в том числе онлайн) могут быть первым шагом перед поступлением в вуз.',
+  'Проверьте требования по нострификации школьного аттестата или диплома.',
+  'Изучите стипендиальные программы и гранты для иностранных студентов.',
+  'Уточните сроки подачи документов — во многих странах приём проходит раз в год.'
+ ]},
+{icon:'🏠', title:'Жильё', desc:'Аренда, районы, договоры и первые дни после приезда.',
+ details:[
+  'На первое время удобно бронировать краткосрочное жильё, пока ищете постоянную аренду на месте.',
+  'Депозит обычно составляет 1–3 месячных платежа — заложите это в бюджет.',
+  'Проверяйте договор аренды на пункты о расторжении, коммунальных платежах и залоге.',
+  'Изучите районы заранее — цена сильно зависит от расположения и инфраструктуры.',
+  'Регистрация по месту жительства часто нужна для получения ВНЖ, банковского счёта и медстраховки.'
+ ]},
+{icon:'🧳', title:'Что взять', desc:'Документы, техника, одежда и полезные вещи.',
+ details:[
+  'Оригиналы и копии всех ключевых документов — в ручной клади, не в багаже.',
+  'Международная банковская карта и небольшой запас наличных в местной валюте.',
+  'Переходники для розеток и зарядки под стандарт страны назначения.',
+  'Лекарства первой необходимости с рецептом на английском, если требуется.',
+  'Сезонная одежда под климат — проверьте среднюю температуру на месяц приезда.'
+ ]},
+{icon:'⚖️', title:'Можно и нельзя', desc:'Местные правила, запреты, культурные особенности и непредвиденные ситуации.',
+ details:[
+  'Изучите базовые нормы поведения и общения, принятые в стране — то, что нормально дома, не всегда уместно там.',
+  'Уточните правила на ввоз и вывоз наличных, лекарств и отдельных товаров.',
+  'Сохраните контакты посольства или консульства своей страны на случай экстренной ситуации.',
+  'Проверьте, требуется ли международное водительское удостоверение.',
+  'Изучите местное законодательство о работе, аренде и налогах — оно может сильно отличаться от привычного.'
+ ]}
+];
+
+const knowGrid = document.getElementById('knowGrid');
+const footKnowLinks = document.getElementById('footKnowLinks');
+KNOWLEDGE.forEach((k, i)=>{
+  const card = document.createElement('div');
+  card.className='know-card';
+  card.innerHTML = `<div class="ic">${k.icon}</div><h3>${k.title}</h3><p>${k.desc}</p><button data-i="${i}">Подробнее →</button>`;
+  knowGrid.appendChild(card);
+  const li = document.createElement('li');
+  li.innerHTML = `<a href="#" data-i="${i}" class="know-foot-link">${k.title}</a>`;
+  footKnowLinks.appendChild(li);
+});
+
+function openKnowledgeModal(i){
+  const k = KNOWLEDGE[i];
+  modalContent.innerHTML = `
+    <div class="m-flag">${k.icon}</div>
+    <h2>${k.title}</h2>
+    <ul class="m-text">${k.details.map(d=>`<li>${d}</li>`).join('')}</ul>
+    <div class="m-disclaimer">Это ориентировочные общие рекомендации. Актуальные правила уточняйте на официальных сайтах посольств и миграционных служб.</div>
+  `;
+  overlay.classList.remove('hidden');
+}
+knowGrid.addEventListener('click', e=>{
+  const btn = e.target.closest('button[data-i]');
+  if(btn) openKnowledgeModal(parseInt(btn.dataset.i));
+});
+footKnowLinks.addEventListener('click', e=>{
+  const a = e.target.closest('.know-foot-link');
+  if(a){ e.preventDefault(); openKnowledgeModal(parseInt(a.dataset.i)); }
+});
+
+/* ================= CURRENCY CONVERTER ================= */
+const convFrom = document.getElementById('convFrom');
+const convTo = document.getElementById('convTo');
+convFrom.innerHTML = currencyOptions('USD');
+convTo.innerHTML = currencyOptions('EUR');
+
+function updateConverter(){
+  const amount = parseFloat(document.getElementById('convAmount').value) || 0;
+  const from = convFrom.value, to = convTo.value;
+  const result = convert(amount, from, to);
+  document.getElementById('convResult').value = result.toLocaleString('ru-RU', {maximumFractionDigits:4});
+  const oneRate = convert(1, from, to);
+  document.getElementById('rateLine').textContent = `1 ${from} ≈ ${oneRate.toLocaleString('ru-RU',{maximumFractionDigits:4})} ${to}`;
+  const now = new Date();
+  const time = now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('updatedLine').textContent = `Курсы обновлены: сегодня, ${time}${ratesLive?'':' (офлайн-курс)'}`;
+}
+document.getElementById('convAmount').addEventListener('input', updateConverter);
+convFrom.addEventListener('change', ()=>{ updateConverter(); computeBudget(); });
+convTo.addEventListener('change', updateConverter);
+document.getElementById('swapBtn').addEventListener('click', ()=>{
+  const tmp = convFrom.value; convFrom.value = convTo.value; convTo.value = tmp;
+  updateConverter();
+});
+
+/* ================= LIVE RATES FETCH ================= */
+async function loadLiveRates(){
+  try{
+    const res = await fetch('https://open.er-api.com/v6/latest/USD');
+    const data = await res.json();
+    if(data && data.rates){
+      Object.keys(RATES).forEach(code=>{
+        if(data.rates[code]) RATES[code] = data.rates[code];
+      });
+      ratesLive = true;
+    }
+  }catch(err){
+    ratesLive = false;
+  }finally{
+    computeBudget();
+    updateConverter();
+  }
+}
+
+/* ================= INIT ================= */
+computeBudget();
+updateConverter();
+loadLiveRates();
+</script>
+</body>
+</html>
